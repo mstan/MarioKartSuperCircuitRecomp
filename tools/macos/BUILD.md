@@ -22,7 +22,8 @@ tools/macos/make_app.sh   # optional: release-macos/MarioKartSuperCircuitRecomp.
 You can also run `build/MarioKartSuperCircuitRecomp` directly from the `build`
 directory. The recomp-ui launcher asks for the ROM and BIOS on first run and
 offers the Mods tab; the .app keeps saves and settings in
-`~/Library/Application Support/MarioKartSuperCircuitRecomp`. Set
+`~/Library/Application Support/MarioKartSuperCircuitRecomp`. The packager stages
+the title's bundled mods and replaces the previous app after signing succeeds. Set
 `ICON=/path/to/AppIcon.icns` when running `make_app.sh` to bundle your own icon
 (none is shipped). The ROM-derived `generated/` sources and the bundle are local
 build products and are never to be redistributed.

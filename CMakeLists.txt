@@ -144,19 +144,7 @@ target_include_directories(MarioKartSuperCircuitRecomp PRIVATE
     "${GBARECOMP_ROOT}/src/runtime"
     "${GBARECOMP_ROOT}/src/debug")
 
-if(APPLE)
-    # Apple's ld64 resolves archive cycles itself and rejects --start-group.
-    target_link_libraries(MarioKartSuperCircuitRecomp PRIVATE
-        gbarecomp_runtime gbarecomp_debug gbarecomp_gba gbarecomp_armv4t)
-else()
-    target_link_libraries(MarioKartSuperCircuitRecomp PRIVATE
-        "-Wl,--start-group"
-        gbarecomp_runtime
-        gbarecomp_debug
-        gbarecomp_gba
-        gbarecomp_armv4t
-        "-Wl,--end-group")
-endif()
+target_link_gbarecomp_runtime_stack(MarioKartSuperCircuitRecomp)
 
 target_compile_definitions(MarioKartSuperCircuitRecomp PRIVATE
     MKSC_VERSION="${PROJECT_VERSION}"

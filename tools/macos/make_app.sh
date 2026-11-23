@@ -8,12 +8,42 @@
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 BUILD="${1:-$ROOT/build}"; OUT="${2:-$ROOT/release-macos}"
-APP="$OUT/MarioKartSuperCircuitRecomp.app"; MACOS="$APP/Contents/MacOS"
 [ -x "$BUILD/MarioKartSuperCircuitRecomp" ] || { echo "Build the game first: $BUILD" >&2; exit 1; }
 VERSION="$(sed -n 's/^project(MarioKartSuperCircuitRecomp VERSION \([0-9.]*\).*/\1/p' "$ROOT/CMakeLists.txt")"
-rm -rf "$APP"; mkdir -p "$MACOS" "$APP/Contents/Resources"
+mkdir -p "$OUT"
+OUT="$(cd "$OUT" && pwd)"
+APP_NAME=MarioKartSuperCircuitRecomp.app
+APP="$OUT/$APP_NAME"
+STAGING="$OUT/.mksc-app-staging"
+STAGED_APP="$STAGING/$APP_NAME"
+PREVIOUS="$STAGING/previous.app"
+MACOS="$STAGED_APP/Contents/MacOS"
+if ! mkdir "$STAGING"; then
+    echo "Cannot create the bundle staging directory: $STAGING" >&2
+    exit 1
+fi
+
+cleanup() {
+    local status=$?
+    if [[ -e "$PREVIOUS" || -L "$PREVIOUS" ]]; then
+        if [[ ! -e "$APP" && ! -L "$APP" ]]; then
+            if ! mv "$PREVIOUS" "$APP"; then
+                echo "Could not restore the previous app. It is at $PREVIOUS." >&2
+                return 1
+            fi
+        fi
+    fi
+    rm -rf "$STAGING"
+    return "$status"
+}
+trap cleanup EXIT
+trap 'exit 130' INT
+trap 'exit 143' TERM
+
+mkdir -p "$MACOS" "$STAGED_APP/Contents/Resources"
 cp "$BUILD/MarioKartSuperCircuitRecomp" "$MACOS/MarioKartSuperCircuitRecomp-bin"
-cp -R "$BUILD/mods" "$BUILD/assets" "$MACOS/"
+cp -R "$BUILD/assets" "$MACOS/"
+cp -R "$ROOT/mods/preloaded" "$MACOS/mods"
 cp "$ROOT/game.toml" "$MACOS/"
 cat > "$MACOS/MarioKartSuperCircuitRecomp" <<'EOS'
 #!/bin/bash
@@ -27,8 +57,8 @@ exec "$D/MarioKartSuperCircuitRecomp-bin" "$@"
 EOS
 chmod +x "$MACOS/MarioKartSuperCircuitRecomp"
 ICONKEY=""
-if [ -n "${ICON:-}" ]; then cp "$ICON" "$APP/Contents/Resources/AppIcon.icns"; ICONKEY='<key>CFBundleIconFile</key><string>AppIcon</string>'; fi
-cat > "$APP/Contents/Info.plist" <<EOP
+if [ -n "${ICON:-}" ]; then cp "$ICON" "$STAGED_APP/Contents/Resources/AppIcon.icns"; ICONKEY='<key>CFBundleIconFile</key><string>AppIcon</string>'; fi
+cat > "$STAGED_APP/Contents/Info.plist" <<EOP
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0"><dict>
@@ -43,5 +73,10 @@ ${ICONKEY}
 EOP
 # Ad-hoc sign the executables so Apple Silicon will run the local build.
 codesign --force -s - "$MACOS/MarioKartSuperCircuitRecomp-bin"
-codesign --force -s - "$APP" || echo "note: ad-hoc signing of the bundle reported a warning (the app still runs locally)"
+codesign --force -s - "$STAGED_APP"
+codesign --verify --strict "$STAGED_APP"
+if [[ -e "$APP" || -L "$APP" ]]; then
+    mv "$APP" "$PREVIOUS"
+fi
+mv "$STAGED_APP" "$APP"
 echo "Built $APP"
