@@ -49,13 +49,15 @@ cp -R "$ROOT/mods/preloaded" "$RES/mods"
 cp "$ROOT/game.toml" "$RES/"
 cat > "$MACOS/MarioKartSuperCircuitRecomp" <<'EOS'
 #!/bin/bash
-# Run from Application Support so saves, mods and launcher settings persist.
+# The runtime locates mods and settings next to argv[0].
+set -e
 D="$(cd "$(dirname "$0")" && pwd)"; R="$D/../Resources"
 S="$HOME/Library/Application Support/MarioKartSuperCircuitRecomp"
 mkdir -p "$S/saves"; cd "$S"
-cp -Rn "$R/mods" "$R/assets" . 2>/dev/null
+cp -Rn "$R/mods" "$R/assets" .
 [ -f game.toml ] || cp "$R/game.toml" game.toml
-exec "$D/MarioKartSuperCircuitRecomp-bin" "$@"
+ln -sfn "$D/MarioKartSuperCircuitRecomp-bin" .mksc-runtime
+exec ./.mksc-runtime "$@"
 EOS
 chmod +x "$MACOS/MarioKartSuperCircuitRecomp"
 ICONKEY=""
