@@ -57,7 +57,7 @@ mkdir -p "$S/saves"; cd "$S"
 cp -Rn "$R/mods" "$R/assets" .
 [ -f game.toml ] || cp "$R/game.toml" game.toml
 ln -sfn "$D/MarioKartSuperCircuitRecomp-bin" .mksc-runtime
-exec ./.mksc-runtime "$@"
+exec ./.mksc-runtime --bios-hle "$@"
 EOS
 chmod +x "$MACOS/MarioKartSuperCircuitRecomp"
 ICONKEY=""

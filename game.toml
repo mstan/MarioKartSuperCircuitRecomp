@@ -26,7 +26,7 @@ md5 = "784a036ff1aae709e90167186639b75e"
 [bios]
 path = "gbarecomp/bios/gba_bios.bin"
 sha1 = "300c20df6731a33952ded8c436f7f186d25d3492"
-hle = false
+hle = true
 
 [rom]
 path = "roms/mario_kart_super_circuit_usa.gba"
