@@ -9,6 +9,7 @@ generated/*.json
 build/
 build-*/
 release-stage/
+/release-macos/
 recomp_cache/
 saves/
 *.sav
