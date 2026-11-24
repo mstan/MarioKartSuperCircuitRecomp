@@ -42,17 +42,19 @@ trap 'exit 143' TERM
 
 mkdir -p "$MACOS" "$STAGED_APP/Contents/Resources"
 cp "$BUILD/MarioKartSuperCircuitRecomp" "$MACOS/MarioKartSuperCircuitRecomp-bin"
-cp -R "$BUILD/assets" "$MACOS/"
-cp -R "$ROOT/mods/preloaded" "$MACOS/mods"
-cp "$ROOT/game.toml" "$MACOS/"
+# Data files belong in Contents/Resources: codesign refuses to seal them in Contents/MacOS.
+RES="$STAGED_APP/Contents/Resources"
+cp -R "$BUILD/assets" "$RES/"
+cp -R "$ROOT/mods/preloaded" "$RES/mods"
+cp "$ROOT/game.toml" "$RES/"
 cat > "$MACOS/MarioKartSuperCircuitRecomp" <<'EOS'
 #!/bin/bash
 # Run from Application Support so saves, mods and launcher settings persist.
-D="$(cd "$(dirname "$0")" && pwd)"
+D="$(cd "$(dirname "$0")" && pwd)"; R="$D/../Resources"
 S="$HOME/Library/Application Support/MarioKartSuperCircuitRecomp"
 mkdir -p "$S/saves"; cd "$S"
-cp -Rn "$D/mods" "$D/assets" . 2>/dev/null
-[ -f game.toml ] || cp "$D/game.toml" game.toml
+cp -Rn "$R/mods" "$R/assets" . 2>/dev/null
+[ -f game.toml ] || cp "$R/game.toml" game.toml
 exec "$D/MarioKartSuperCircuitRecomp-bin" "$@"
 EOS
 chmod +x "$MACOS/MarioKartSuperCircuitRecomp"
