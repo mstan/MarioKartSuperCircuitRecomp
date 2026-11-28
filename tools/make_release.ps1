@@ -173,9 +173,6 @@ New-Item -ItemType Directory -Force -Path $fontNoticeStage | Out-Null
 foreach ($notice in $fontNotices) {
     Copy-Item -LiteralPath (Join-Path $root "tools/release-licenses/$notice") -Destination $fontNoticeStage
 }
-& (Get-Command python.exe).Source (Join-Path $root 'tools\collect_licenses.py') `
-    $engine $ui (Join-Path $stage 'licenses') --mingw (Split-Path $mingwBin)
-if ($LASTEXITCODE -ne 0) { throw 'Dependency notice staging failed.' }
 
 # Keep extraction private to this build when the pinned SDK is shared read-only.
 $toolchainCache = Join-Path $build 'release-toolchain-cache'
@@ -196,6 +193,9 @@ foreach ($entry in @(@((Join-Path $toolchainCache 'tcc_extract'), $build),
 & (Join-Path $engine 'tools\fetch_tcc.ps1') `
     -Toolchain (Join-Path $stage 'overlay_toolchain') -EngineRoot $engine -CacheDir $toolchainCache
 if ($LASTEXITCODE -ne 0) { throw "Overlay toolchain staging failed ($LASTEXITCODE)." }
+& (Get-Command python.exe).Source (Join-Path $root 'tools\collect_licenses.py') `
+    $engine $ui (Join-Path $stage 'licenses') --mingw (Split-Path $mingwBin) --build-dir $build
+if ($LASTEXITCODE -ne 0) { throw 'Dependency notice staging failed.' }
 
 foreach ($requiredStaged in @(
     (Join-Path $stage 'overlay_toolchain\tcc\tcc.exe'),
