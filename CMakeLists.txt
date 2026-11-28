@@ -57,14 +57,8 @@ add_test(NAME mksc_presentation_plugins COMMAND mksc_presentation_plugin_tests)
 
 set(GBA_GAME_GENERATED_ROOT "${CMAKE_CURRENT_SOURCE_DIR}/generated" CACHE PATH
     "Generated native corpus (may point at an independent qualification build)")
-if(EXISTS "${GBA_GAME_GENERATED_ROOT}/recompiled.cpp")
-    message(FATAL_ERROR
-        "Stale monolithic generated/recompiled.cpp found. "
-        "Run tools/regen.ps1 with the current gbarecomp before building.")
-endif()
-file(GLOB GAME_GENERATED_SOURCES CONFIGURE_DEPENDS
-    "${GBA_GAME_GENERATED_ROOT}/*.c"
-    "${GBA_GAME_GENERATED_ROOT}/*.cpp")
+gbarecomp_collect_generated_sources(GAME_GENERATED_SOURCES
+    DIRECTORY "${GBA_GAME_GENERATED_ROOT}")
 
 add_executable(MarioKartSuperCircuitRecomp
     src/main.cpp
@@ -144,13 +138,7 @@ target_include_directories(MarioKartSuperCircuitRecomp PRIVATE
     "${GBARECOMP_ROOT}/src/runtime"
     "${GBARECOMP_ROOT}/src/debug")
 
-target_link_libraries(MarioKartSuperCircuitRecomp PRIVATE
-    "-Wl,--start-group"
-    gbarecomp_runtime
-    gbarecomp_debug
-    gbarecomp_gba
-    gbarecomp_armv4t
-    "-Wl,--end-group")
+gbarecomp_target_runtime(MarioKartSuperCircuitRecomp)
 
 target_compile_definitions(MarioKartSuperCircuitRecomp PRIVATE
     MKSC_VERSION="${PROJECT_VERSION}"
@@ -206,11 +194,7 @@ if(EXISTS "${MKSC_PRELOADED_MODS}/packages")
         COMMENT "Preloading the Mario Kart: Super Circuit mod catalog")
 endif()
 
-if(MSVC)
-    target_link_options(MarioKartSuperCircuitRecomp PRIVATE /STACK:16777216)
-elseif(MINGW OR WIN32)
-    target_link_options(MarioKartSuperCircuitRecomp PRIVATE -Wl,--stack,16777216)
-endif()
+gbarecomp_target_link_host_stack(MarioKartSuperCircuitRecomp PRIVATE 16777216)
 
 if(NOT ANDROID)
     enable_testing()
