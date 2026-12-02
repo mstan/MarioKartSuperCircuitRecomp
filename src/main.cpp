@@ -1,9 +1,4 @@
-#include <cstdio>
-#include <cstring>
-#include <string>
-#include <vector>
-
-#include "runtime.h"
+#include "game_entry.h"
 #include "mksc_extended_view.h"
 #include "mksc_flash_dispatch.h"
 #if defined(GBAGAME_NETPLAY)
@@ -11,34 +6,17 @@
 #include "gba_netplay_build_identity.h"
 #endif
 
-#if defined(GBAGAME_RECOMP_UI)
-#include "game_launcher_boot.h"
-#endif
-
-int main(int argc, char** argv) {
-    for (int i = 1; i < argc; ++i) {
-        if (std::strcmp(argv[i], "--version") == 0) {
-            std::printf("MarioKartSuperCircuitRecomp v%s\n", MKSC_VERSION);
-            return 0;
-        }
-        if (std::strcmp(argv[i], "--help") == 0 ||
-            std::strcmp(argv[i], "-h") == 0) {
-            std::printf(
-                "MarioKartSuperCircuitRecomp [--bios <path>] [--rom <path>] [game.toml]\n");
-            return 0;
-        }
-    }
+namespace {
+void configure_game(gbarecomp::RunOptions& opts, bool mobile) {
+    (void)mobile;
     g_runtime_ram_dispatch_hook = &mksc::flash_stack_dispatch;
-    gbarecomp::RunOptions opts;
-    std::vector<std::string> args(argv, argv + argc);
+    opts.launcher_native_save_bytes = 65536;
 #if defined(GBAGAME_NETPLAY)
     opts.netplay=gbarecomp::make_gba_netplay_launch("mksc-usa",GBARECOMP_NETPLAY_BUILD_ID,
         "aadc8b9f3c947ff6f610b6c8d7fddaaa9bea98b4bd43576df84f26c457ae1f90");
     opts.netplay->view_policy = {true, true, mksc::install_extended_view,
         nullptr, mksc::reset_extended_view};
     opts.netplay->view_policy.high_resolution_affine_provider = &mksc::high_resolution_affine_provider;
-    try { gbarecomp::parse_gba_netplay_arguments(args,*opts.netplay); }
-    catch (const std::exception& e) { std::fprintf(stderr,"netplay: %s\n",e.what()); return 1; }
 #endif
     opts.builtin_game_name = "Mario Kart: Super Circuit (USA)";
     opts.builtin_rom_sha1 = "9d327c030c3e2d9007990518594f70c3340ac56f";
@@ -68,12 +46,11 @@ int main(int argc, char** argv) {
     // per-user cache is empty, so the verified local ROM is preselected.
     opts.launcher_game_config = "game.toml";
     opts.launcher_save_path = "saves/mario_kart_super_circuit_usa.sav";
-
-#if defined(GBAGAME_RECOMP_UI)
-    if (game_launcher_preboot(args, opts)) return 0;
-#endif
-    std::vector<char*> av;
-    av.reserve(args.size());
-    for (auto& arg : args) av.push_back(arg.data());
-    return gbarecomp::run_game(static_cast<int>(av.size()), av.data(), opts);
 }
+}  // namespace
+
+namespace gbarecomp {
+GameEntry game_entry() {
+    return {configure_game, nullptr};
+}
+}  // namespace gbarecomp

@@ -1,0 +1,24 @@
+{
+  "version": "0.1.19",
+  "name": "Mario Kart: Super Circuit",
+  "target": "MarioKartSuperCircuitRecomp",
+  "repository": "mstan/MarioKartSuperCircuitRecomp",
+  "default_variant": "usa",
+  "package": null,
+  "docs": "docs",
+  "launcher": "recomp/launcher",
+  "artwork": "recomp/launcher/boxart.tga",
+  "variants": {
+    "usa": {
+      "config": "game.toml",
+      "generated": "generated",
+      "rom_sha1": "9d327c030c3e2d9007990518594f70c3340ac56f",
+      "config_overlays": [
+        "symbols/AMKE_symbols.toml"
+      ],
+      "symbols": "symbols/imported_symbols.tsv",
+      "data_symbols": "symbols/imported_data_symbols.tsv"
+    }
+  },
+  "icon": "tools/linux/mariokartsupercircuitrecomp.svg"
+}

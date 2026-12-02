@@ -28,7 +28,7 @@ python gbarecomp/tools/symbol_import/import_decomp_symbols.py \
     --out symbols
 ```
 
-then `pwsh tools/regen.ps1` and rebuild. The full procedure, including the
+then rebuild through the shared engine entry. The full procedure, including the
 A/B validation that names changed nothing, is in
 `gbarecomp/docs/SYMBOL_OVERLAY.md`.
 

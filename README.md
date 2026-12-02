@@ -121,11 +121,9 @@ git clone --recurse-submodules `
   https://github.com/mstan/MarioKartSuperCircuitRecomp.git
 cd MarioKartSuperCircuitRecomp
 
-cmake -S gbarecomp -B gbarecomp/build -G Ninja
-cmake --build gbarecomp/build --target gba_recompile
-pwsh tools/regen.ps1
-cmake -S . -B build -G Ninja
-cmake --build build --target MarioKartSuperCircuitRecomp
+python gbarecomp/tools/consumer_build.py --project-root . `
+  --rom roms/mario_kart_super_circuit_usa.gba --bios path/to/gba_bios.bin `
+  --build-dir build --profile quick
 ```
 
 Generation requires the supported ROM revision and a retail GBA BIOS. Their
@@ -134,10 +132,8 @@ identities and local development paths are documented in
 code, copyrighted inputs, saves, and build output remain local and are never
 included in releases.
 
-Contributors can run `pwsh tools/test-attract-gameplay.ps1` for the automated
-native acceptance routes and `pwsh tools/make_release.ps1 -Version 0.1.10` to
-build a sanitized Windows package. The Linux AppImage build is documented in
-[`tools/linux/BUILD.md`](tools/linux/BUILD.md).
+Add `--profile release --package --version X.Y.Z` to create a release package.
+The shared engine also packages Linux builds; see [`tools/linux/BUILD.md`](tools/linux/BUILD.md).
 
 ### Decomp symbol names (optional)
 
@@ -145,8 +141,8 @@ The generated code and every debug surface — hang traces, dispatch-miss
 reports, the PC sampler, the TCP `symbol` query — can be named from the
 [jellees/mksc](https://github.com/jellees/mksc) decompilation, which is pinned
 as a submodule at `third_party/mksc`. The tracked files under
-[`symbols/`](symbols/README.md) are already imported, so `tools/regen.ps1`
-picks them up automatically; `-NoSymbols` regenerates without them.
+[`symbols/`](symbols/README.md) are already imported, so the shared engine build entry
+picks them up automatically from the title configuration.
 
 Credit to **antimattur** for the Mario Kart: Super Circuit decompilation work
 that made these symbol imports possible.
