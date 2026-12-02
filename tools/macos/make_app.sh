@@ -54,7 +54,8 @@ set -e
 D="$(cd "$(dirname "$0")" && pwd)"; R="$D/../Resources"
 S="$HOME/Library/Application Support/MarioKartSuperCircuitRecomp"
 mkdir -p "$S/saves"; cd "$S"
-cp -Rn "$R/mods" "$R/assets" .
+# macOS cp -n exits 1 when it skips existing files, which would abort every run after the first.
+cp -Rn "$R/mods" "$R/assets" . || true
 [ -f game.toml ] || cp "$R/game.toml" game.toml
 ln -sfn "$D/MarioKartSuperCircuitRecomp-bin" .mksc-runtime
 exec ./.mksc-runtime --bios-hle "$@"
