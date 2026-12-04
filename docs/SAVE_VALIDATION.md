@@ -34,7 +34,7 @@ are included in the repository or release.
   same generated netplay build identity.
 
 To replay the save route, set `GBARECOMP_INPUT_REPLAY` to the absolute fixture
-path, `GBARECOMP_STRICT_STATIC=1` and `GBARECOMP_SELFHEAL_RECOMPILE=0`, then run
+path and `GBARECOMP_SELFHEAL_RECOMPILE=0`, then run
 an executable with `--no-launcher --no-window --frames 9839 --rom <ROM>`
 `--bios <BIOS> --save-path <new-save> --dump-png <screenshot>`. Use a new save
 path so existing records do not affect the menu flow.
