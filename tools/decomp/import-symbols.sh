@@ -52,5 +52,5 @@ python3 "$IMPORTER" \
     --rom      "$REPO/roms/mario_kart_super_circuit_usa.gba" \
     --out      "$SYMBOLS"
 
-say "done. Next: pwsh tools/regen.ps1 (picks the overlay up automatically),"
 say "then rebuild."
+say "done. Rebuild with gbarecomp/tools/consumer_build.py; title metadata selects the symbol overlays."
