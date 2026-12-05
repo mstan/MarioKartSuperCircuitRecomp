@@ -61,7 +61,7 @@ The accepted starting identities are title `8d05c71db6ca1d97a261081324e6471411cf
 engine `a385e0b6d3f6c6a95c4ee6aeb873c158cee7300e`, and ARM core
 `63dd32dd210a8bf18bbd11933393a7b87f9b3bf6`.
 
-The local evidence index is `C:/Temp/Codex/mksc-courses-20261028`. It retains the
+The evidence index is kept locally, outside this repository. It retains the
 course inventory, per-course results, commands, exact executable hashes,
 private reproduction checkpoints, raw images, contact sheets, current-build
 restore/replay comparisons and measured PC/SERVER capacity receipts. Native

@@ -50,7 +50,8 @@ report repeatable gameplay or presentation edge cases.
 `v0.1.10` adds resident GPU rendering for supported HD affine scenes and
 experimental 32x/64x internal-resolution choices. The game retains portable
 CPU rendering when the GPU path is unavailable or a scene is unsupported.
-Enhancements remain disabled by default; the resolution mod starts at 4x.
+Adaptive Widescreen is enabled by default; the other enhancements remain
+disabled by default, and the resolution mod starts at 4x.
 Higher scales depend on GPU texture limits, memory and available performance.
 
 ## Quick start
@@ -67,7 +68,8 @@ launcher on boot** if you want later launches to go directly into the game.
 
 ## Included mods
 
-These enhancements are optional and disabled by default:
+These enhancements are optional. Adaptive Widescreen is enabled by default
+with **Fit to screen**; the others are disabled by default:
 
 - **60 FPS Track Rendering** updates race presentation at 60 FPS while
   preserving the game's underlying logic and timing, based on the patch
@@ -82,7 +84,7 @@ These enhancements are optional and disabled by default:
   The widescreen mod also offers **Fit to screen** and **16:9**;
   an explicit Display view choice takes precedence over this legacy mod.
 
-Open the launcher's **Mods** page to enable these features. Because they are
+Open the launcher's **Mods** page to turn these features on or off. Because they are
 experimental, please report repeatable visual or gameplay regressions with the
 course, mode, and character used.
 
@@ -152,7 +154,7 @@ To re-import after the decomp advances upstream, build it under WSL with
 devkitPro or apt install needed) and run
 `gbarecomp/tools/symbol_import/import_decomp_symbols.py`. The build gates on
 the decomp reproducing this project's exact ROM SHA-1. Full procedure:
-[`gbarecomp/docs/SYMBOL_OVERLAY.md`](gbarecomp/docs/SYMBOL_OVERLAY.md).
+[`gbarecomp/docs/SYMBOL_OVERLAY.md`](https://github.com/mstan/gbarecomp/blob/main/docs/SYMBOL_OVERLAY.md).
 
 The decomp is used only as a source of facts — names, addresses, sizes, and
 the code/data split its own linker produced. None of its source, comments, or
