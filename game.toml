@@ -895,3 +895,41 @@ addr = 0x0805A5BC
 mode = "thumb"
 name = "course_callback_0805a5bc"
 note = "Reviewed standalone AMKE0 callback; address-taken at 0x080F28AC; all-course audit beads-5ae.1.7"
+
+# The Single Pak sender copies this original-image bootstrap to EWRAM using
+# DMA3 at 0x080106D4, then submits 0x020000C0/0x3F40 at 0x080106F4.
+# This covers the initial bootstrap; later game transfers need their own maps.
+[[code_copy]]
+runtime_start = 0x02000000
+source_start = 0x08340000
+size = 0x00004000
+name = "single_pak_bootstrap"
+note = "Original-image Single Pak loader copied by the cartridge sender"
+
+[[extra_func]]
+addr = 0x020000C0
+mode = "arm"
+name = "single_pak_bootstrap_entry"
+
+[[extra_func]]
+addr = 0x020001C8
+mode = "arm"
+name = "single_pak_bootstrap_irq"
+
+[[extra_func]]
+addr = 0x02000318
+mode = "thumb"
+name = "single_pak_bootstrap_main"
+
+# The downloaded loader copies its original ARM IRQ/transfer helpers from
+# EWRAM0x020001C8 to IWRAM0x030001E0 (DMA3,0x100 words at0x02000356).
+[[code_copy]]
+runtime_start = 0x030001E0
+source_start = 0x083401C8
+size = 0x00000400
+name = "single_pak_loader_iwram"
+
+[[extra_func]]
+addr = 0x030001E0
+mode = "arm"
+name = "single_pak_loader_irq_iwram"
