@@ -95,7 +95,7 @@ course, mode, and character used.
   [recomp-ui](https://github.com/mstan/recomp-ui) launcher
 - Optional 60 FPS, Adaptive Widescreen and Higher Internal Resolution mods
 - Two-player link-cable netplay with rollback or input delay
-- Keyboard and modern game-controller support
+- Keyboard, modern game-controller and racing-wheel support
 - Windowed and fullscreen play with sharp scaling and optional affine
   filtering
 - In-game settings menu
@@ -113,6 +113,25 @@ course, mode, and character used.
 
 Use **Shift+F1-F9** to save a state and **F1-F9** to load one. Controls can be
 changed from the launcher.
+
+### Racing wheels
+
+Choose your wheel under **Controller > Input source**. It starts with:
+
+| Wheel | GBA control |
+|---|---|
+| Steering | Left / Right |
+| Throttle | A (accelerate) |
+| Brake | B |
+| Paddles | L / R |
+| D-pad, face buttons, Start | Same as a gamepad |
+
+- Set a Thrustmaster T300RS base to **PS3** with its PS3/PS4 switch and install
+  Thrustmaster's driver. The launcher says so if the wheel is not ready.
+- The game reads a D-pad, so steering is left, right or straight. Raise
+  **Deadzone** if the kart turns too early.
+- Force feedback is not supported yet. The wheel layouts were tested with a
+  simulated device, not with every real wheel, so please report what works.
 
 ## Building from source
 
