@@ -19,7 +19,7 @@ own legally obtained dumps.
 
 ## Status
 
-The current release is `v0.1.11` for Windows x64 and Linux x86_64. The game
+Current versions for Windows x64 and Linux x86_64 are on the [Releases](../../releases) page. The game
 boots and runs through menus, cup selection, races, and results, and two
 players can link over the Internet or LAN with emulated link-cable netplay
 (see [`docs/NETPLAY.md`](docs/NETPLAY.md)). `v0.1.3` fixes cartridge saving,
